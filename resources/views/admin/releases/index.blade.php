@@ -77,6 +77,7 @@
                                 </td>
                                 <td class="px-4 py-3 font-semibold text-indigo-600 tabular-nums">{{ number_format($rel->download_count) }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+                                    <button type="button" onclick='openEditReleaseModal(@json($rel))' class="text-slate-700 hover:text-blue-600 font-semibold">Edit</button>
                                     <a href="{{ route('downloads.file', $rel) }}" class="text-blue-600 hover:text-blue-700 font-semibold">Download</a>
                                     @if(!$rel->is_latest)
                                         <form method="POST" action="{{ route('admin.releases.update', $rel) }}" class="inline">
@@ -218,7 +219,81 @@
     </div>
 </div>
 
+{{-- Edit Release Modal (AJAX) --}}
+<div id="edit-release-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-display text-base font-bold text-slate-900">Edit Software Release</h3>
+            <button type="button" onclick="closeEditReleaseModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">&times;</button>
+        </div>
+        <form id="edit-release-form" method="POST" action="" class="p-6 space-y-3 text-xs overflow-y-auto">
+            @csrf
+            @method('PATCH')
+            <input type="hidden" name="edit_full" value="1">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Version *</label>
+                    <input type="text" name="version" id="er-version" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Build #</label>
+                    <input type="number" name="build_number" id="er-build" min="1" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900">
+                </div>
+            </div>
+            <div>
+                <label class="block font-semibold text-slate-700 mb-1">Display File Name *</label>
+                <input type="text" name="file_name" id="er-filename" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 font-mono">
+            </div>
+            <div>
+                <label class="block font-semibold text-slate-700 mb-1">External Download URL (Google Drive / GitHub / Direct)</label>
+                <input type="url" name="external_url" id="er-url" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">File Size (MB)</label>
+                    <input type="number" step="0.01" min="0" name="file_size_mb" id="er-size" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">SHA-256 Checksum</label>
+                    <input type="text" name="sha256_checksum" id="er-sha" maxlength="64" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 font-mono">
+                </div>
+            </div>
+            <div>
+                <label class="block font-semibold text-slate-700 mb-1">Release Notes</label>
+                <textarea name="release_notes" id="er-notes" rows="3" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 pt-1 text-slate-700 font-medium">
+                <label class="flex items-center gap-2"><input type="checkbox" name="is_latest" id="er-latest" value="1" class="rounded border-slate-300 text-blue-600"> Latest</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="is_public" id="er-public" value="1" class="rounded border-slate-300 text-blue-600"> Public</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="is_mandatory" id="er-mandatory" value="1" class="rounded border-slate-300 text-blue-600"> Mandatory</label>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeEditReleaseModal()" class="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-4 py-2 font-semibold text-slate-700">Cancel</button>
+                <button type="submit" data-loading-text="Saving..." class="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2 font-semibold text-white shadow-xs">Save Release</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
+function openEditReleaseModal(rel) {
+    document.getElementById('edit-release-form').action = "{{ url('/admin/releases') }}/" + rel.id;
+    document.getElementById('er-version').value = rel.version || '';
+    document.getElementById('er-build').value = rel.build_number ?? 1;
+    document.getElementById('er-filename').value = rel.file_name || '';
+    document.getElementById('er-url').value = rel.external_url || '';
+    document.getElementById('er-size').value = rel.file_size_bytes > 0 ? (rel.file_size_bytes / 1048576).toFixed(2) : '';
+    document.getElementById('er-sha').value = rel.sha256_checksum || '';
+    document.getElementById('er-notes').value = rel.release_notes || '';
+    document.getElementById('er-latest').checked = Boolean(rel.is_latest);
+    document.getElementById('er-public').checked = Boolean(rel.is_public);
+    document.getElementById('er-mandatory').checked = Boolean(rel.is_mandatory);
+    document.getElementById('edit-release-modal').classList.remove('hidden');
+}
+function closeEditReleaseModal() {
+    document.getElementById('edit-release-modal').classList.add('hidden');
+}
+
 function setReleaseSource(mode) {
     const isLink = mode === 'link';
     document.getElementById('source-link-fields').classList.toggle('hidden', !isLink);

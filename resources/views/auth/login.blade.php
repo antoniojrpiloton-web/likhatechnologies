@@ -6,9 +6,7 @@
 <div class="mx-auto max-w-md px-4 py-14 sm:py-20">
     <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm space-y-6">
         <div class="text-center space-y-1.5">
-            <div class="mx-auto h-11 w-11 rounded-xl bg-blue-600 flex items-center justify-center font-display font-bold text-white shadow-sm shadow-blue-600/20">
-                LT
-            </div>
+            <img src="{{ asset('images/likha-logo.png') }}" alt="Likha Technologies" class="mx-auto h-14 w-14 rounded-2xl border border-slate-200 bg-white p-1 object-contain shadow-sm">
             <h1 class="font-display text-xl font-bold text-slate-900 pt-2">Monitoring Command Center</h1>
             <p class="text-xs text-slate-500">Sign in to manage all Likha Technologies systems, telemetry, alerts, and releases.</p>
         </div>

@@ -17,7 +17,7 @@
             </div>
             <h2 class="font-display text-sm font-bold text-slate-900">Email Support</h2>
             <p class="text-xs text-slate-600">For billing, onboarding, or bug reports.</p>
-            <a href="mailto:admin@likhatechnologies.online" class="inline-block text-xs font-semibold text-blue-600 pt-1">admin@likhatechnologies.online</a>
+            <a href="mailto:dytech98@gmail.com" class="inline-block text-xs font-semibold text-blue-600 pt-1">dytech98@gmail.com</a>
         </div>
 
         <div class="rounded-3xl border border-slate-200/80 bg-white p-6 space-y-2 shadow-xs">
@@ -48,7 +48,7 @@
             </div>
             <div class="py-3.5 space-y-1">
                 <div class="font-semibold text-slate-900">How do I report an app issue or request a feature?</div>
-                <p class="text-slate-600">Send us a message through the <a href="{{ route('home') }}#contact" class="text-blue-600 font-semibold underline">Contact Form</a> or email <a href="mailto:admin@likhatechnologies.online" class="text-blue-600 font-semibold">admin@likhatechnologies.online</a> with your store name and app version.</p>
+                <p class="text-slate-600">Send us a message through the <a href="{{ route('home') }}#contact" class="text-blue-600 font-semibold underline">Contact Form</a> or email <a href="mailto:dytech98@gmail.com" class="text-blue-600 font-semibold">dytech98@gmail.com</a> with your store name and app version.</p>
             </div>
             <div class="py-3.5 space-y-1">
                 <div class="font-semibold text-slate-900">How do I delete my account and personal data?</div>

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Command Center — Likha Technologies Monitoring')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/likha-logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -46,9 +47,7 @@
         <aside class="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200/80 bg-white flex flex-col lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto z-40">
             <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200/80">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <div class="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center font-display font-bold text-xs text-white shadow-sm shadow-blue-600/20">
-                        LT
-                    </div>
+                    <img src="{{ asset('images/likha-logo.png') }}" alt="Likha Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs">
                     <div>
                         <div class="font-display text-sm font-bold text-slate-900 leading-tight">Likha Hub</div>
                         <div class="text-[11px] font-medium text-slate-500">Overall Monitoring</div>

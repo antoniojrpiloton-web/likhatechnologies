@@ -33,7 +33,7 @@
 
         <section class="space-y-2">
             <h2 class="font-display text-lg font-bold text-slate-900">5. Contact</h2>
-            <p>Questions regarding these terms may be sent to <a href="mailto:admin@likhatechnologies.online" class="text-blue-600 font-semibold">admin@likhatechnologies.online</a>.</p>
+            <p>Questions regarding these terms may be sent to <a href="mailto:dytech98@gmail.com" class="text-blue-600 font-semibold">dytech98@gmail.com</a>.</p>
         </section>
     </div>
 </div>

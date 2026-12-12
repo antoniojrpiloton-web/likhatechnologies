@@ -49,7 +49,7 @@
 
         <section class="space-y-2">
             <h2 class="font-display text-lg font-bold text-slate-900">6. Contact Us</h2>
-            <p>For privacy inquiries or Data Privacy Officer requests, email us at <a href="mailto:admin@likhatechnologies.online" class="text-blue-600 font-semibold">admin@likhatechnologies.online</a> or visit our <a href="{{ route('legal.support') }}" class="text-blue-600 font-semibold underline">App Support page</a>.</p>
+            <p>For privacy inquiries or Data Privacy Officer requests, email us at <a href="mailto:dytech98@gmail.com" class="text-blue-600 font-semibold">dytech98@gmail.com</a> or visit our <a href="{{ route('legal.support') }}" class="text-blue-600 font-semibold underline">App Support page</a>.</p>
         </section>
     </div>
 </div>

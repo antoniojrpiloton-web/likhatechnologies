@@ -121,6 +121,47 @@ class ReleaseController extends Controller
                 : back()->with('status', $msg);
         }
 
+        if ($request->has('edit_full')) {
+            $data = $request->validate([
+                'version' => ['required', 'string', 'max:40'],
+                'build_number' => ['nullable', 'integer', 'min:1'],
+                'file_name' => ['required', 'string', 'max:255'],
+                'external_url' => ['nullable', 'url', 'max:1000'],
+                'file_size_mb' => ['nullable', 'numeric', 'min:0'],
+                'sha256_checksum' => ['nullable', 'string', 'max:64'],
+                'release_notes' => ['nullable', 'string', 'max:5000'],
+            ]);
+
+            $isLatest = $request->boolean('is_latest');
+            if ($isLatest && !$release->is_latest) {
+                SoftwareRelease::where('managed_system_id', $release->managed_system_id)
+                    ->where('platform', $release->platform)
+                    ->update(['is_latest' => false]);
+            }
+
+            $update = [
+                'version' => $data['version'],
+                'build_number' => (int) ($data['build_number'] ?? $release->build_number),
+                'file_name' => $data['file_name'],
+                'external_url' => !empty($data['external_url']) ? trim($data['external_url']) : $release->external_url,
+                'sha256_checksum' => !empty($data['sha256_checksum']) ? trim($data['sha256_checksum']) : null,
+                'release_notes' => $data['release_notes'] ?? null,
+                'is_latest' => $isLatest,
+                'is_public' => $request->boolean('is_public'),
+                'is_mandatory' => $request->boolean('is_mandatory'),
+            ];
+            if (isset($data['file_size_mb']) && $data['file_size_mb'] !== '') {
+                $update['file_size_bytes'] = (int) round(((float) $data['file_size_mb']) * 1048576);
+            }
+
+            $release->update($update);
+            $msg = "Updated release v{$release->version} ({$release->file_name}).";
+
+            return $request->expectsJson()
+                ? response()->json(['ok' => true, 'message' => $msg, 'refresh' => true])
+                : back()->with('status', $msg);
+        }
+
         $release->update([
             'is_public' => $request->has('toggle_public') ? !$release->is_public : $release->is_public,
             'is_mandatory' => $request->has('toggle_mandatory') ? !$release->is_mandatory : $release->is_mandatory,

@@ -38,7 +38,7 @@
             </section>
 
             <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-xs text-slate-600">
-                Prefer email? Send a request from your registered email to <a href="mailto:admin@likhatechnologies.online?subject=Account%20Deletion%20Request" class="font-semibold text-blue-600">admin@likhatechnologies.online</a> with subject <strong>Account Deletion Request</strong>.
+                Prefer email? Send a request from your registered email to <a href="mailto:dytech98@gmail.com?subject=Account%20Deletion%20Request" class="font-semibold text-blue-600">dytech98@gmail.com</a> with subject <strong>Account Deletion Request</strong>.
             </div>
         </div>
 
