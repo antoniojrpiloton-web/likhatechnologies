@@ -9,16 +9,16 @@
     <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e2e8f02e_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f02e_1px,transparent_1px)] bg-[size:40px_40px]"></div>
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(37,99,235,0.12),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(79,70,229,0.08),_transparent_50%)]"></div>
 
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {{-- Left: Compelling Headline & CTAs --}}
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/80 px-3.5 py-1.5 text-xs font-semibold text-blue-700">
-                    <span class="h-2 w-2 rounded-full {{ $overallStatus === 'operational' ? 'bg-emerald-500' : 'bg-amber-500' }} animate-pulse"></span>
-                    Philippine-Engineered Software &middot; {{ number_format($stats['avg_uptime'], 2) }}% Cloud Uptime
+            <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+                <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200/80 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-blue-700">
+                    <span class="h-2 w-2 rounded-full shrink-0 {{ $overallStatus === 'operational' ? 'bg-emerald-500' : 'bg-amber-500' }} animate-pulse"></span>
+                    <span>Philippine-Engineered Software &middot; {{ number_format($stats['avg_uptime'], 2) }}% Cloud Uptime</span>
                 </div>
 
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+                <h1 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.1]">
                     Smart Software That Runs Your Business — <span class="text-blue-600">Online or Offline</span>.
                 </h1>
 
@@ -26,12 +26,12 @@
                     <strong class="text-slate-900">Likha Technologies</strong> builds commercial-ready <strong class="text-slate-800">Cloud SaaS platforms</strong>, <strong class="text-slate-800">Windows desktop apps (.exe)</strong>, and <strong class="text-slate-800">Android mobile terminals (.apk)</strong> designed to eliminate manual bottlenecks, prevent downtime, and scale effortlessly across branches.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-3 pt-1">
-                    <a href="#contact" class="inline-flex items-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition">
                         Schedule a Free Demo
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                     </a>
-                    <a href="#systems" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-2xs transition">
+                    <a href="#systems" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-2xs transition">
                         Explore Our Platforms
                     </a>
                 </div>
@@ -45,15 +45,15 @@
 
             {{-- Right: Signature Royal-Blue Ecosystem Card --}}
             <div class="lg:col-span-5">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] p-7 text-white shadow-2xl shadow-blue-600/25">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] p-5 sm:p-7 text-white shadow-2xl shadow-blue-600/25">
                     <div class="pointer-events-none absolute -top-16 -right-12 h-60 w-60 rounded-full bg-white/10"></div>
                     <div class="pointer-events-none absolute -bottom-24 left-6 h-56 w-56 rounded-full bg-sky-300/15"></div>
 
-                    <div class="relative z-10 space-y-6">
-                        <div class="flex items-center justify-between">
-                            <div>
+                    <div class="relative z-10 space-y-5 sm:space-y-6">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div class="min-w-0">
                                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-100/90">Unified Ecosystem</div>
-                                <div class="font-display text-2xl sm:text-3xl font-extrabold mt-0.5">One Cloud. Every Device.</div>
+                                <div class="font-display text-xl sm:text-3xl font-extrabold mt-0.5">One Cloud. Every Device.</div>
                             </div>
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-md px-3 py-1 text-[11px] font-semibold shrink-0">
                                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -123,7 +123,7 @@
     </div>
 </section>
 
-<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-24">
     {{-- 3. Core Capabilities --}}
     <section id="solutions" class="space-y-8">
         <div class="text-center max-w-2xl mx-auto space-y-2.5">
@@ -274,7 +274,7 @@
     </section>
 
     {{-- 5. How We Deliver (3-Step Client Journey) --}}
-    <section id="process" class="rounded-3xl bg-white border border-slate-200/80 p-8 sm:p-12 shadow-[0_2px_14px_rgba(15,23,42,0.03)] space-y-10">
+    <section id="process" class="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-8 lg:p-12 shadow-[0_2px_14px_rgba(15,23,42,0.03)] space-y-8 sm:space-y-10">
         <div class="text-center max-w-2xl mx-auto space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-blue-600">How It Works</div>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">From Demo to Full Launch in Days — Not Months</h2>
@@ -358,7 +358,7 @@
 
     {{-- 7. Interactive Client Inquiry & Demo Request Section --}}
     <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-5 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] p-8 text-white shadow-xl shadow-blue-600/20 flex flex-col justify-between gap-6">
+        <div class="lg:col-span-5 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] p-6 sm:p-8 text-white shadow-xl shadow-blue-600/20 flex flex-col justify-between gap-6">
             <div class="pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-white/10"></div>
             <div class="pointer-events-none absolute -bottom-20 left-8 h-52 w-52 rounded-full bg-sky-300/15"></div>
 
@@ -386,13 +386,13 @@
             </div>
         </div>
 
-        <div class="lg:col-span-7 rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-8 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
+        <div class="lg:col-span-7 rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-8 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
             <h3 class="font-display text-lg font-bold text-slate-900">Request a Free Demo or Custom Quote</h3>
             <p class="text-xs text-slate-500 mt-1 mb-5">Fill out the form below and our team will get back to you promptly.</p>
 
             <div id="inquiry-alert" class="hidden mb-4 rounded-xl px-4 py-3 text-xs font-medium"></div>
 
-            <form id="public-inquiry-form" method="POST" action="{{ route('public.inquiry') }}" class="space-y-4 text-xs">
+            <form id="public-inquiry-form" method="POST" action="{{ route('public.inquiry') }}" class="space-y-4 text-sm sm:text-xs">
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>

@@ -10,14 +10,14 @@
             <p class="text-sm text-slate-600 mt-1">Official Windows Desktop (.exe), Android Mobile (.apk / .aab), and other platform builds with SHA-256 verification.</p>
         </div>
 
-        <form method="GET" action="{{ route('downloads.index') }}" class="flex flex-wrap items-center gap-2">
-            <select name="system" onchange="this.form.submit()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-xs">
+        <form method="GET" action="{{ route('downloads.index') }}" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
+            <select name="system" onchange="this.form.submit()" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-xs">
                 <option value="">All Systems</option>
                 @foreach($systems as $sys)
                     <option value="{{ $sys->slug }}" @selected(request('system') === $sys->slug)>{{ $sys->name }}</option>
                 @endforeach
             </select>
-            <select name="platform" onchange="this.form.submit()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-xs">
+            <select name="platform" onchange="this.form.submit()" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-xs">
                 <option value="">All Platforms</option>
                 <option value="windows_exe" @selected(request('platform') === 'windows_exe')>Windows (.exe)</option>
                 <option value="android_apk" @selected(request('platform') === 'android_apk')>Android (.apk)</option>
@@ -60,11 +60,11 @@
                         @endif
                     </div>
 
-                    <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
                         <div class="text-xs text-slate-500 tabular-nums">
                             {{ number_format($release->download_count) }} downloads &middot; {{ optional($release->published_at)->format('M d, Y') }}
                         </div>
-                        <a href="{{ route('downloads.file', $release) }}" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition">
+                        <a href="{{ route('downloads.file', $release) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 sm:py-2 text-xs font-semibold text-white shadow-xs transition">
                             Download Now
                         </a>
                     </div>
@@ -82,7 +82,7 @@
         <section class="space-y-4">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Previous Versions Archive</h2>
             <div class="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-xs">
-                <table class="w-full text-left text-xs">
+                <table class="w-full min-w-[640px] text-left text-xs">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px]">
                         <tr>
                             <th class="px-4 py-3 font-semibold">System</th>

@@ -33,27 +33,35 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
-<body class="min-h-full bg-[#F4F6FA] text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+<body class="min-h-full overflow-x-hidden bg-[#F4F6FA] text-slate-900 selection:bg-blue-100 selection:text-blue-900">
     {{-- Global Top AJAX Progress Bar --}}
     <div id="ajax-progress-bar" class="fixed top-0 left-0 right-0 h-0.5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
         <div id="ajax-progress-fill" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-blue-600 w-0 transition-all duration-300"></div>
     </div>
 
     {{-- Toast Notification Stack --}}
-    <div id="likha-toast-stack" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+    <div id="likha-toast-stack" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-50 flex flex-col gap-2 sm:max-w-sm sm:w-full pointer-events-none"></div>
+
+    {{-- Mobile Sidebar Backdrop --}}
+    <div id="admin-sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden lg:hidden transition-opacity"></div>
 
     <div class="min-h-screen flex flex-col lg:flex-row">
-        {{-- Crisp White Fixed Sidebar --}}
-        <aside class="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200/80 bg-white flex flex-col lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto z-40">
-            <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200/80">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <img src="{{ asset('images/likha-logo.png') }}" alt="Likha Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs">
-                    <div>
-                        <div class="font-display text-sm font-bold text-slate-900 leading-tight">Likha Hub</div>
-                        <div class="text-[11px] font-medium text-slate-500">Overall Monitoring</div>
+        {{-- Crisp White Fixed Sidebar (Off-canvas drawer on < lg, Sticky on lg+) --}}
+        <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:w-64 shrink-0 border-r border-slate-200/80 bg-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen overflow-y-auto shadow-2xl lg:shadow-none">
+            <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200/80 shrink-0">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
+                    <img src="{{ asset('images/likha-logo.png') }}" alt="Likha Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
+                    <div class="min-w-0">
+                        <div class="font-display text-sm font-bold text-slate-900 leading-tight truncate">Likha Hub</div>
+                        <div class="text-[11px] font-medium text-slate-500 truncate">Overall Monitoring</div>
                     </div>
                 </a>
-                <a href="{{ route('home') }}" target="_blank" class="text-xs font-medium text-slate-500 hover:text-blue-600 transition">Public &#8599;</a>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="{{ route('home') }}" target="_blank" class="text-xs font-medium text-slate-500 hover:text-blue-600 transition">Public &#8599;</a>
+                    <button type="button" id="admin-sidebar-close" aria-label="Close menu" class="lg:hidden inline-flex items-center justify-center h-8 w-8 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
             </div>
 
             <nav class="p-3 space-y-1 flex-1 text-[13px]">
@@ -123,25 +131,32 @@
 
         {{-- Main Content --}}
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-16 px-4 sm:px-8 border-b border-slate-200 bg-white/95 backdrop-blur-md flex items-center justify-between gap-4 sticky top-0 z-30">
-                <div class="flex items-center gap-3 min-w-0">
-                    <h1 class="font-display text-base sm:text-lg font-bold text-slate-900 truncate">@yield('header', 'Overall Monitoring Command Center')</h1>
-                    <span class="hidden md:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+            <header class="h-16 px-3 sm:px-6 lg:px-8 border-b border-slate-200 bg-white/95 backdrop-blur-md flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <button type="button"
+                            id="admin-sidebar-open"
+                            aria-label="Open navigation menu"
+                            class="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shrink-0">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <h1 class="font-display text-sm sm:text-base lg:text-lg font-bold text-slate-900 truncate">@yield('header', 'Overall Monitoring Command Center')</h1>
+                    <span class="hidden md:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 shrink-0">
                         <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                         Live NOC
                     </span>
                 </div>
-                <div class="flex items-center gap-2.5 shrink-0">
+                <div class="flex items-center gap-2 shrink-0">
                     <button type="button" id="auto-refresh-btn" onclick="toggleAutoRefresh()"
-                            class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600 transition">
+                            class="hidden md:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600 transition">
                         <span id="auto-refresh-dot" class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
                         <span id="auto-refresh-label">Auto-refresh: Off</span>
                     </button>
                     <form method="POST" action="{{ route('admin.check-all') }}">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition">
-                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            Run All Health Checks
+                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3 sm:px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition">
+                            <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <span class="hidden sm:inline">Run All Health Checks</span>
+                            <span class="sm:hidden">Check All</span>
                         </button>
                     </form>
                 </div>
@@ -174,6 +189,28 @@
     </div>
 
     <script>
+    // Mobile Admin Sidebar Off-Canvas Drawer
+    (function() {
+        const sidebar = document.getElementById('admin-sidebar');
+        const backdrop = document.getElementById('admin-sidebar-backdrop');
+        const openBtn = document.getElementById('admin-sidebar-open');
+        const closeBtn = document.getElementById('admin-sidebar-close');
+        if (!sidebar || !backdrop) return;
+
+        const setDrawer = (open) => {
+            sidebar.classList.toggle('-translate-x-full', !open);
+            backdrop.classList.toggle('hidden', !open);
+            document.body.classList.toggle('overflow-hidden', open);
+        };
+
+        openBtn?.addEventListener('click', () => setDrawer(true));
+        closeBtn?.addEventListener('click', () => setDrawer(false));
+        backdrop.addEventListener('click', () => setDrawer(false));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) setDrawer(false);
+        });
+    })();
+
     const SPINNER_SVG = '<svg class="likha-spinner animate-spin h-3.5 w-3.5 inline-block shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
 
     window.likhaProgress = {
