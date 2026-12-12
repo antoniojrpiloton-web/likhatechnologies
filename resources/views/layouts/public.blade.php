@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth bg-[#F4F6FA] text-slate-900 antialiased">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Likha Technologies — Enterprise Software, Cloud SaaS & Mobile Solutions')</title>
+    <meta name="description" content="Likha Technologies builds reliable cloud SaaS platforms, Windows desktop software (.exe), and offline-first Android mobile apps (.apk) for Philippine businesses and institutions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+                        }
+                    }
+                }
+            }
+        </script>
+    @endif
+    <style>
+        body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    </style>
+</head>
+<body class="min-h-full flex flex-col bg-[#F4F6FA] text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+    {{-- Executive Sticky Navbar (Public Login Hidden) --}}
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
+                <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-[#1D4ED8] to-[#2563EB] flex items-center justify-center font-display font-extrabold text-sm text-white shadow-sm shadow-blue-600/25">
+                    LT
+                </div>
+                <div>
+                    <div class="font-display text-[15px] font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition">Likha Technologies</div>
+                    <div class="text-[11px] font-medium text-slate-500">Software &amp; Cloud Systems</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 text-[13px] font-medium text-slate-600">
+                <a href="{{ route('home') }}#solutions" class="px-3 py-1.5 rounded-lg hover:bg-slate-100/80 hover:text-slate-900 transition">Solutions</a>
+                <a href="{{ route('home') }}#systems" class="px-3 py-1.5 rounded-lg hover:bg-slate-100/80 hover:text-slate-900 transition">Our Systems</a>
+                <a href="{{ route('home') }}#process" class="px-3 py-1.5 rounded-lg hover:bg-slate-100/80 hover:text-slate-900 transition">How It Works</a>
+                <a href="{{ route('downloads.index') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('downloads.*') ? 'bg-blue-50 text-blue-700 font-semibold' : 'hover:bg-slate-100/80 hover:text-slate-900' }}">
+                    Downloads
+                </a>
+                <a href="{{ route('home') }}#contact" class="px-3 py-1.5 rounded-lg hover:bg-slate-100/80 hover:text-slate-900 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="{{ route('downloads.index') }}" class="md:hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                    Downloads
+                </a>
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white shadow-xs transition">
+                        Command Center
+                    </a>
+                @else
+                    <a href="{{ route('home') }}#contact" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white shadow-xs shadow-blue-600/20 transition">
+                        Request a Demo
+                    </a>
+                @endauth
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        @yield('content')
+    </main>
+
+    {{-- Corporate 4-Column Footer (No Public Admin Login Link) --}}
+    <footer class="border-t border-slate-200 bg-white mt-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-100">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-[#1D4ED8] to-[#2563EB] flex items-center justify-center font-display font-bold text-xs text-white">LT</div>
+                        <span class="font-display text-base font-extrabold text-slate-900">Likha Technologies</span>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed max-w-md">
+                        Engineering dependable cloud SaaS platforms, Windows desktop applications, and offline-ready Android mobile apps tailored for Philippine businesses, retail chains, and institutions.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5 text-xs">
+                    <div class="font-display font-bold text-slate-900">Company</div>
+                    <ul class="space-y-2 text-slate-500">
+                        <li><a href="{{ route('home') }}#solutions" class="hover:text-blue-600 transition">Software Solutions</a></li>
+                        <li><a href="{{ route('home') }}#systems" class="hover:text-blue-600 transition">Flagship Systems</a></li>
+                        <li><a href="{{ route('home') }}#process" class="hover:text-blue-600 transition">How We Deliver</a></li>
+                        <li><a href="{{ route('home') }}#contact" class="hover:text-blue-600 transition">Book a Free Demo</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2.5 text-xs">
+                    <div class="font-display font-bold text-slate-900">Resources</div>
+                    <ul class="space-y-2 text-slate-500">
+                        <li><a href="{{ route('downloads.index') }}" class="hover:text-blue-600 transition">Official Downloads (.exe / .apk)</a></li>
+                        <li><a href="{{ route('home') }}#systems" class="hover:text-blue-600 transition">Live System Status</a></li>
+                        <li><a href="mailto:admin@likhatechnologies.online" class="hover:text-blue-600 transition">admin@likhatechnologies.online</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div>&copy; {{ date('Y') }} <span class="font-semibold text-slate-700">Likha Technologies</span> (likhatechnologies.online). All rights reserved.</div>
+                <div>Engineered in the Philippines &middot; Built for reliability and scale.</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
