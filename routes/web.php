@@ -19,6 +19,15 @@ Route::post('/inquiry', [PublicPortalController::class, 'submitInquiry'])
     ->middleware('throttle:5,1')
     ->name('public.inquiry');
 
+// Google Play Store & Legal Compliance Pages
+Route::view('/privacy-policy', 'public.legal.privacy')->name('legal.privacy');
+Route::view('/terms', 'public.legal.terms')->name('legal.terms');
+Route::view('/support', 'public.legal.support')->name('legal.support');
+Route::view('/account-deletion', 'public.legal.account-deletion')->name('legal.account-deletion');
+Route::post('/account-deletion', [PublicPortalController::class, 'submitAccountDeletion'])
+    ->middleware('throttle:5,1')
+    ->name('legal.account-deletion.submit');
+
 // Authentication
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

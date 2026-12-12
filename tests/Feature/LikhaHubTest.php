@@ -249,4 +249,25 @@ class LikhaHubTest extends TestCase
             ->assertSee('JM Store')
             ->assertSee('12,500.50');
     }
+
+    public function test_google_play_compliance_pages_and_account_deletion_submission(): void
+    {
+        $this->get('/privacy-policy')->assertOk()->assertSee('Privacy Policy');
+        $this->get('/terms')->assertOk()->assertSee('Terms of Service');
+        $this->get('/support')->assertOk()->assertSee('App Support Center');
+        $this->get('/account-deletion')->assertOk()->assertSee('Account & Data Deletion');
+
+        $this->postJson('/account-deletion', [
+            'app_name' => 'LikhaPOS (Android / Windows / Web)',
+            'email' => 'store.owner@example.com',
+            'store_or_org' => 'Test Store',
+            'deletion_scope' => 'full_account',
+            'reason' => 'Closing store',
+        ])->assertOk()->assertJsonPath('ok', true);
+
+        $this->assertDatabaseHas('client_inquiries', [
+            'contact' => 'store.owner@example.com',
+            'status' => 'new',
+        ]);
+    }
 }

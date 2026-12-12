@@ -102,11 +102,13 @@
                 </div>
 
                 <div class="space-y-2.5 text-xs">
-                    <div class="font-display font-bold text-slate-900">Resources</div>
+                    <div class="font-display font-bold text-slate-900">Resources &amp; Legal</div>
                     <ul class="space-y-2 text-slate-500">
                         <li><a href="{{ route('downloads.index') }}" class="hover:text-blue-600 transition">Official Downloads (.exe / .apk)</a></li>
-                        <li><a href="{{ route('home') }}#systems" class="hover:text-blue-600 transition">Live System Status</a></li>
-                        <li><a href="mailto:admin@likhatechnologies.online" class="hover:text-blue-600 transition">admin@likhatechnologies.online</a></li>
+                        <li><a href="{{ route('legal.privacy') }}" class="hover:text-blue-600 transition">Privacy Policy</a></li>
+                        <li><a href="{{ route('legal.account-deletion') }}" class="hover:text-blue-600 transition">Account &amp; Data Deletion</a></li>
+                        <li><a href="{{ route('legal.terms') }}" class="hover:text-blue-600 transition">Terms of Service</a></li>
+                        <li><a href="{{ route('legal.support') }}" class="hover:text-blue-600 transition">App Support</a></li>
                     </ul>
                 </div>
             </div>

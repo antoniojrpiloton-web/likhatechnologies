@@ -183,4 +183,60 @@ class PublicPortalController extends Controller
 
         return back()->with('inquiry_sent', $msg);
     }
+
+    public function submitAccountDeletion(Request $request, AlertDispatcherService $alerts): JsonResponse|RedirectResponse
+    {
+        $data = $request->validate([
+            'app_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150'],
+            'store_or_org' => ['nullable', 'string', 'max:150'],
+            'deletion_scope' => ['required', 'in:full_account,partial_data'],
+            'reason' => ['nullable', 'string', 'max:1500'],
+        ]);
+
+        $scopeLabel = $data['deletion_scope'] === 'full_account'
+            ? 'Full Account & Personal Data Deletion'
+            : 'Partial Data Deletion (Keep Account)';
+
+        $message = "App: {$data['app_name']}\n"
+            . "Scope: {$scopeLabel}\n"
+            . "Store/Org: " . ($data['store_or_org'] ?: 'N/A') . "\n"
+            . "Reason/Notes: " . ($data['reason'] ?: 'None provided');
+
+        $inquiry = ClientInquiry::create([
+            'name' => $data['email'],
+            'company' => $data['store_or_org'] ?: $data['app_name'],
+            'contact' => $data['email'],
+            'interest' => 'Account Deletion Request (' . $data['app_name'] . ')',
+            'message' => $message,
+            'status' => 'new',
+            'ip_address' => $request->ip(),
+        ]);
+
+        try {
+            $notifyEmail = config('mail.from.address');
+            if ($notifyEmail && config('mail.default') !== 'log') {
+                \Illuminate\Support\Facades\Mail::raw($message, function ($mail) use ($notifyEmail, $data) {
+                    $mail->to($notifyEmail)->subject("[Account Deletion Request] {$data['app_name']} — {$data['email']}");
+                });
+            }
+        } catch (\Throwable) {
+        }
+
+        $alerts->dispatch(
+            'warning',
+            "Account Deletion Request: {$data['app_name']} ({$data['email']})",
+            $message,
+            null,
+            ['source' => 'account_deletion', 'inquiry_id' => $inquiry->id]
+        );
+
+        $msg = 'Your account deletion request has been logged (Ref #' . $inquiry->id . '). We will verify ownership via email and process it within 7 business days.';
+
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'message' => $msg]);
+        }
+
+        return back()->with('deletion_sent', $msg);
+    }
 }
