@@ -1,0 +1,18 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to hidden files and folders (.env, .git, etc.)
+    RewriteRule (^|/)\. - [F,L]
+
+    # Block direct requests to /public
+    RewriteCond %{THE_REQUEST} \s/+public(/|\s|\?) [NC]
+    RewriteRule ^public(/.*)?$ - [F,L]
+
+    # Allow already-rewritten requests to /public
+    RewriteRule ^public(/.*)?$ - [L]
+
+    # Forward everything else into /public
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
