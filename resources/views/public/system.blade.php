@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $system->name . ' Status — Likha Technologies')
+@section('title', $system->name . ' Status — AnMari Technologies')
 
 @section('content')
 <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">

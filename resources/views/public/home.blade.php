@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Likha Technologies — Enterprise Software, Cloud SaaS & Mobile Solutions')
+@section('title', 'AnMari Technologies — Enterprise Software, Cloud SaaS & Mobile Solutions')
 
 @section('content')
 {{-- 1. Flagship Corporate Hero --}}
@@ -23,7 +23,7 @@
                 </h1>
 
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                    <strong class="text-slate-900">Likha Technologies</strong> builds commercial-ready <strong class="text-slate-800">Cloud SaaS platforms</strong>, <strong class="text-slate-800">Windows desktop apps (.exe)</strong>, and <strong class="text-slate-800">Android mobile terminals (.apk)</strong> designed to eliminate manual bottlenecks, prevent downtime, and scale effortlessly across branches.
+                    <strong class="text-slate-900">AnMari Technologies</strong> builds commercial-ready <strong class="text-slate-800">Cloud SaaS platforms</strong>, <strong class="text-slate-800">Windows desktop apps (.exe)</strong>, and <strong class="text-slate-800">Android mobile terminals (.apk)</strong> designed to eliminate manual bottlenecks, prevent downtime, and scale effortlessly across branches.
                 </p>
 
                 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
@@ -366,7 +366,7 @@
                 <span class="inline-block rounded-full bg-white/15 border border-white/25 px-3.5 py-1 text-xs font-semibold">Let's Build Together</span>
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">Ready to modernize your business operations?</h2>
                 <p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                    Tell us about your business or project. We'll schedule a personalized walkthrough and show you how Likha Technologies can save hours every day.
+                    Tell us about your business or project. We'll schedule a personalized walkthrough and show you how AnMari Technologies can save hours every day.
                 </p>
             </div>
 
@@ -416,7 +416,7 @@
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1.5">Interested Solution *</label>
                         <select name="interest" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-blue-500 focus:outline-none">
-                            <option value="LikhaPOS (Retail / SaaS POS)">LikhaPOS (Retail / SaaS POS)</option>
+                            <option value="AnMari POS (Retail / SaaS POS)">AnMari POS (Retail / SaaS POS)</option>
                             <option value="Custom Web / Cloud SaaS">Custom Web / Cloud SaaS</option>
                             <option value="Windows Desktop (.EXE) App">Windows Desktop (.EXE) App</option>
                             <option value="Android Mobile (.APK) App">Android Mobile (.APK) App</option>

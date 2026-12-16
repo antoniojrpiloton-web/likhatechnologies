@@ -41,7 +41,7 @@ class AlertDispatcherService
             $channel,
             'info',
             'Likha Hub Test Alert',
-            'This is a test notification from Likha Technologies Monitoring Hub (likhatechnologies.online).',
+            'This is a test notification from AnMari Technologies Monitoring Hub (likhatechnologies.online).',
             null,
             ['test' => true, 'timestamp' => now()->toIso8601String()]
         );
@@ -159,7 +159,7 @@ class AlertDispatcherService
                     ['name' => 'Severity', 'value' => strtoupper($severity), 'inline' => true],
                 ],
                 'timestamp' => now()->toIso8601String(),
-                'footer' => ['text' => 'Likha Technologies Monitoring Hub'],
+                'footer' => ['text' => 'AnMari Technologies Monitoring Hub'],
             ]],
         ]);
 

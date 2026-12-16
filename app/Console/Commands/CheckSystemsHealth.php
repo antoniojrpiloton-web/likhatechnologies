@@ -9,7 +9,7 @@ class CheckSystemsHealth extends Command
 {
     protected $signature = 'monitor:check-all';
 
-    protected $description = 'Run uptime, latency, SSL, and overdue cron checks across all monitored Likha Technologies systems.';
+    protected $description = 'Run uptime, latency, SSL, and overdue cron checks across all monitored AnMari Technologies systems.';
 
     public function handle(HealthCheckService $service): int
     {

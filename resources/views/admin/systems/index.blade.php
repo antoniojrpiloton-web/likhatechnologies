@@ -65,7 +65,7 @@
             @csrf
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">System Name *</label>
-                <input type="text" name="name" required placeholder="e.g. LikhaPOS, LikhaHR, LikhaCRM"
+                <input type="text" name="name" required placeholder="e.g. AnMari POS, LikhaHR, LikhaCRM"
                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-blue-500 focus:outline-none">
             </div>
             <div>

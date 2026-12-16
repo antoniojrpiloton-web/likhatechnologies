@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Official Downloads (.exe & .apk) — Likha Technologies')
+@section('title', 'Official Downloads (.exe & .apk) — AnMari Technologies')
 
 @section('content')
 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">

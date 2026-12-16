@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Command Center — Likha Technologies Monitoring')</title>
+    <title>@yield('title', 'Command Center — AnMari Technologies Monitoring')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/likha-logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,9 +50,9 @@
         <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:w-64 shrink-0 border-r border-slate-200/80 bg-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen overflow-y-auto shadow-2xl lg:shadow-none">
             <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200/80 shrink-0">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                    <img src="{{ asset('images/likha-logo.png') }}" alt="Likha Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
+                    <img src="{{ asset('images/likha-logo.png') }}" alt="AnMari Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
                     <div class="min-w-0">
-                        <div class="font-display text-sm font-bold text-slate-900 leading-tight truncate">Likha Hub</div>
+                        <div class="font-display text-sm font-bold text-slate-900 leading-tight truncate">AnMari Hub</div>
                         <div class="text-[11px] font-medium text-slate-500 truncate">Overall Monitoring</div>
                     </div>
                 </a>

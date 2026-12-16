@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Likha Technologies — Enterprise Software, Cloud SaaS & Mobile Solutions')</title>
+    <title>@yield('title', 'AnMari Technologies — Enterprise Software, Cloud SaaS & Mobile Solutions')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/likha-logo.png') }}">
-    <meta name="description" content="Likha Technologies builds reliable cloud SaaS platforms, Windows desktop software (.exe), and offline-first Android mobile apps (.apk) for Philippine businesses and institutions.">
+    <meta name="description" content="AnMari Technologies builds reliable cloud SaaS platforms, Windows desktop software (.exe), and offline-first Android mobile apps (.apk) for Philippine businesses and institutions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -38,9 +38,9 @@
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-w-0">
-                <img src="{{ asset('images/likha-logo.png') }}" alt="Likha Technologies" class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
+                <img src="{{ asset('images/likha-logo.png') }}" alt="AnMari Technologies" class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
                 <div class="min-w-0">
-                    <div class="font-display text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition truncate">Likha Technologies</div>
+                    <div class="font-display text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition truncate">AnMari Technologies</div>
                     <div class="text-[10.5px] sm:text-[11px] font-medium text-slate-500 truncate">Software &amp; Cloud Systems</div>
                 </div>
             </a>
@@ -131,8 +131,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 sm:pb-10 border-b border-slate-100">
                 <div class="sm:col-span-2 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <img src="{{ asset('images/likha-logo.png') }}" alt="Likha Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain">
-                        <span class="font-display text-base font-extrabold text-slate-900">Likha Technologies</span>
+                        <img src="{{ asset('images/likha-logo.png') }}" alt="AnMari Technologies" class="h-9 w-9 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain">
+                        <div class="min-w-0">
+                            <div class="font-display text-base font-extrabold text-slate-900 leading-tight">AnMari Technologies</div>
+                            <div class="text-[11px] font-medium text-slate-500">Software &amp; Cloud Systems</div>
+                        </div>
                     </div>
                     <p class="text-xs text-slate-500 leading-relaxed max-w-md">
                         Engineering dependable cloud SaaS platforms, Windows desktop applications, and offline-ready Android mobile apps tailored for Philippine businesses, retail chains, and institutions.
@@ -162,7 +165,7 @@
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-500">
-                <div>&copy; {{ date('Y') }} <span class="font-semibold text-slate-700">Likha Technologies</span> (likhatechnologies.online). All rights reserved.</div>
+                <div>&copy; {{ date('Y') }} <span class="font-semibold text-slate-700">AnMari Technologies</span> (likhatechnologies.online). All rights reserved.</div>
                 <div>Engineered in the Philippines &middot; Built for reliability and scale.</div>
             </div>
         </div>

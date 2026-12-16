@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 
-@section('title', 'Command Center — Likha Technologies')
+@section('title', 'Command Center — AnMari Technologies')
 @section('header', 'Likha Hub Command Center')
 
 @section('content')
-{{-- Signature Royal-Blue Gradient Hero Card (LikhaPOS Aesthetic) --}}
+{{-- Signature Royal-Blue Gradient Hero Card (AnMari POS Aesthetic) --}}
 <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] p-6 sm:p-8 text-white shadow-xl shadow-blue-600/20">
     {{-- Layered organic translucent circles --}}
     <div class="pointer-events-none absolute -top-20 -right-12 h-72 w-72 rounded-full bg-white/10"></div>
@@ -15,7 +15,7 @@
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-100/90">
-                    Likha Technologies &middot; Overall Systems Health
+                    AnMari Technologies &middot; Overall Systems Health
                 </div>
                 <div class="mt-1.5 flex items-baseline gap-2.5 tabular-nums">
                     @php

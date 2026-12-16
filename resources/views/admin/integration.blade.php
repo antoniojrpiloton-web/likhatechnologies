@@ -8,7 +8,7 @@
         <div>
             <h2 class="font-extrabold text-slate-900 text-base">1. Push Live Business &amp; Server Telemetry (Heartbeat)</h2>
             <p class="text-sm text-slate-600 mt-1">
-                Configure any Likha Technologies Laravel/Node system to POST metrics every 5–15 minutes using its unique <code class="font-mono text-blue-700">X-Likha-Key</code> header.
+                Configure any AnMari Technologies Laravel/Node system to POST metrics every 5–15 minutes using its unique <code class="font-mono text-blue-700">X-Likha-Key</code> header.
             </p>
         </div>
 

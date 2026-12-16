@@ -1,13 +1,13 @@
 @extends('layouts.public')
 
-@section('title', 'App Support — Likha Technologies')
+@section('title', 'App Support — AnMari Technologies')
 
 @section('content')
 <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
     <div class="space-y-2">
         <span class="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">Customer &amp; Technical Support</span>
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">App Support Center</h1>
-        <p class="text-sm text-slate-600">Official technical assistance for <strong>LikhaPOS</strong> (Android, Windows, Web) and all Likha Technologies platforms.</p>
+        <p class="text-sm text-slate-600">Official technical assistance for <strong>AnMari POS</strong> (Android, Windows, Web) and all AnMari Technologies platforms.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -43,7 +43,7 @@
         <h2 class="font-display text-base font-bold text-slate-900">Frequently Asked Questions</h2>
         <div class="divide-y divide-slate-100 text-xs sm:text-sm">
             <div class="py-3.5 space-y-1">
-                <div class="font-semibold text-slate-900">Does LikhaPOS work without internet?</div>
+                <div class="font-semibold text-slate-900">Does AnMari POS work without internet?</div>
                 <p class="text-slate-600">Yes. Both our Windows Desktop (.exe) and Android Mobile (.apk) apps store your catalog locally in SQLite and automatically sync offline sales when internet returns.</p>
             </div>
             <div class="py-3.5 space-y-1">

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Live System Status — Likha Technologies')
+@section('title', 'Live System Status — AnMari Technologies')
 
 @section('content')
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -12,7 +12,7 @@
                 </h1>
             </div>
             <p class="text-sm {{ $allOperational ? 'text-emerald-800' : 'text-amber-800' }} mt-1">
-                Automated uptime, latency, and SSL certificate monitoring across all Likha Technologies platforms.
+                Automated uptime, latency, and SSL certificate monitoring across all AnMari Technologies platforms.
             </p>
         </div>
 
