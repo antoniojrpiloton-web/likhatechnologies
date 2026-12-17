@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AdminMobileApiController;
 use App\Http\Controllers\Api\TelemetryController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,27 @@ Route::prefix('v1')->group(function () {
     Route::post('/telemetry/incident', [TelemetryController::class, 'reportIncident']);
     Route::post('/telemetry/error', [TelemetryController::class, 'reportError']);
     Route::post('/telemetry/backup', [TelemetryController::class, 'reportBackup']);
+
+    // =========================================================================
+    // SUB-SYSTEM: ANMARI COMMAND MOBILE ADMIN API (/api/v1/admin)
+    // =========================================================================
+    Route::prefix('admin')->group(function () {
+        Route::post('/login', [AdminMobileApiController::class, 'login'])->middleware('throttle:15,1');
+        Route::post('/exchange-pos-token', [AdminMobileApiController::class, 'exchangePosToken'])->middleware('throttle:20,1');
+        Route::get('/me', [AdminMobileApiController::class, 'me']);
+        Route::get('/overview', [AdminMobileApiController::class, 'overview']);
+        Route::post('/systems/check-all', [AdminMobileApiController::class, 'checkAllSystems']);
+        Route::post('/systems/{id}/check', [AdminMobileApiController::class, 'checkSystem']);
+        Route::get('/incidents', [AdminMobileApiController::class, 'incidents']);
+        Route::patch('/incidents/{id}', [AdminMobileApiController::class, 'updateIncident']);
+        Route::patch('/errors/{id}', [AdminMobileApiController::class, 'updateError']);
+        Route::get('/infrastructure', [AdminMobileApiController::class, 'infrastructure']);
+        Route::get('/releases', [AdminMobileApiController::class, 'releases']);
+        Route::get('/inquiries', [AdminMobileApiController::class, 'inquiries']);
+        Route::patch('/inquiries/{id}', [AdminMobileApiController::class, 'updateInquiry']);
+        Route::get('/sso', [AdminMobileApiController::class, 'ssoStores']);
+        Route::post('/sso/stores/{tenantId}/toggle-app', [AdminMobileApiController::class, 'toggleStoreApp']);
+    });
 
     // =========================================================================
     // SUB-SYSTEM: ANMARI CENTRAL SSO HUB (/api/v1/sso)

@@ -25,6 +25,8 @@ class CentralSsoController extends Controller
                 'api_base' => env('ANMARI_RETAIL_API_URL', 'https://pos.likhatechnologies.online'),
                 'package' => 'pos.anmari.com',
                 'accent' => '#2563EB',
+                'play_store_url' => env('ANMARI_POS_PLAY_STORE_URL', '') ?: null,
+                'download_url' => env('ANMARI_POS_DRIVE_URL', 'https://likhatechnologies.online/downloads'),
             ],
             'resto_cafe' => [
                 'key' => 'resto_cafe',
@@ -34,6 +36,8 @@ class CentralSsoController extends Controller
                 'api_base' => env('ANMARI_CAFE_API_URL', 'https://pos.likhatechnologies.online'),
                 'package' => 'resto.anmari.com',
                 'accent' => '#B45309',
+                'play_store_url' => env('ANMARI_RESTO_PLAY_STORE_URL', '') ?: null,
+                'download_url' => env('ANMARI_RESTO_DRIVE_URL', 'https://likhatechnologies.online/downloads'),
             ],
         ];
     }
