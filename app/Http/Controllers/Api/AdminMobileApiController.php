@@ -18,6 +18,7 @@ use App\Models\SSO\SsoIdentity;
 use App\Models\SystemIncident;
 use App\Models\User;
 use App\Services\HealthCheckService;
+use App\Services\SubsystemBridgeService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -465,6 +466,28 @@ class AdminMobileApiController extends Controller
     }
 
     /**
+     * GET /api/v1/admin/systems/{id}/sso-url
+     * Returns an HMAC-signed passwordless SSO URL for opening a managed web subsystem.
+     */
+    public function systemSsoUrl(Request $request, int $id, SubsystemBridgeService $bridge): JsonResponse
+    {
+        $admin = $this->resolveAdmin($request);
+        if (!$admin) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated.'], 401);
+        }
+
+        $system = ManagedSystem::find($id);
+        if (!$system) {
+            return response()->json(['success' => false, 'message' => 'System not found.'], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'sso_url' => $bridge->buildSsoRedirectUrl($system, $admin),
+        ]);
+    }
+
+    /**
      * GET /api/v1/admin/incidents
      */
     public function incidents(Request $request): JsonResponse
@@ -702,7 +725,7 @@ class AdminMobileApiController extends Controller
             if (Schema::connection('pos_subsystem')->hasTable('pos_tenants')) {
                 $posConnected = true;
                 $query = $posDb->table('pos_tenants')
-                    ->select('id', 'business_name', 'business_code', 'owner_name', 'email', 'phone', 'status')
+                    ->select('id', 'business_name', 'business_code', 'owner_name', 'email', 'phone', 'status', 'subscription_id', 'subscription_end')
                     ->whereNull('deleted_at')
                     ->orderByDesc('id');
 
@@ -716,6 +739,9 @@ class AdminMobileApiController extends Controller
                 }
 
                 $rows = $query->limit(120)->get();
+                $subMap = Schema::connection('pos_subsystem')->hasTable('pos_subscriptions')
+                    ? $posDb->table('pos_subscriptions')->pluck('name', 'id')
+                    : collect();
                 $ruleMap = Schema::connection('pos_subsystem')->hasTable('anmari_sso_app_access') && $rows->isNotEmpty()
                     ? $posDb->table('anmari_sso_app_access')
                         ->whereIn('tenant_id', $rows->pluck('id')->all())
@@ -724,10 +750,43 @@ class AdminMobileApiController extends Controller
                         ->map(fn ($g) => $g->keyBy('app_key'))
                     : collect();
 
+                $registry = CentralSsoController::appRegistry();
                 foreach ($rows as $st) {
                     $rMap = $ruleMap->get($st->id, collect());
-                    $posRule = $rMap->get('retail_pos');
-                    $restoRule = $rMap->get('resto_cafe');
+                    $appAccess = [];
+                    $appPlans = [];
+                    $posSubName = !empty($st->subscription_id) ? ($subMap->get($st->subscription_id) ?: 'Standard') : 'Standard';
+                    foreach ($registry as $appKey => $meta) {
+                        $rule = $rMap->get($appKey);
+                        $defaultEnabled = $appKey === 'retail_pos';
+                        $enabled = $rule ? (bool) $rule->is_enabled : $defaultEnabled;
+                        $rawExp = ($rule && !empty($rule->expires_at))
+                            ? $rule->expires_at
+                            : ($appKey === 'retail_pos' && !empty($st->subscription_end) ? $st->subscription_end : null);
+                        $expCarbon = $rawExp ? \Carbon\Carbon::parse($rawExp) : null;
+                        $exp = $expCarbon?->toDateString();
+                        $diffDays = $expCarbon ? (int) now()->startOfDay()->diffInDays($expCarbon->copy()->startOfDay(), false) : null;
+                        $daysLeft = $diffDays !== null ? max(0, $diffDays) : null;
+                        $isExpired = $diffDays !== null && $diffDays < 0;
+
+                        $rulePlan = ($rule && isset($rule->plan_name) && !empty($rule->plan_name)) ? (string) $rule->plan_name : null;
+                        $planName = $rulePlan
+                            ?: ($appKey === 'retail_pos' ? (string) $posSubName : ($enabled ? 'Pro' : 'Not Availed'));
+
+                        $appStatus = !$enabled
+                            ? 'disabled'
+                            : ($isExpired ? 'expired' : ($daysLeft !== null && $daysLeft <= 7 ? 'expiring_soon' : 'active'));
+
+                        $appAccess[$appKey] = $enabled;
+                        $appPlans[$appKey] = [
+                            'is_enabled' => $enabled,
+                            'plan_name' => $planName,
+                            'expires_at' => $exp,
+                            'days_left' => $daysLeft,
+                            'status' => $appStatus,
+                            'restriction_reason' => $rule?->restriction_reason ?? null,
+                        ];
+                    }
                     $stores[] = [
                         'id' => (int) $st->id,
                         'business_name' => (string) $st->business_name,
@@ -736,8 +795,10 @@ class AdminMobileApiController extends Controller
                         'email' => $st->email,
                         'phone' => $st->phone,
                         'status' => (string) ($st->status ?? 'active'),
-                        'retail_pos_enabled' => $posRule ? (bool) $posRule->is_enabled : true,
-                        'resto_cafe_enabled' => $restoRule ? (bool) $restoRule->is_enabled : false,
+                        'retail_pos_enabled' => $appAccess['retail_pos'] ?? true,
+                        'resto_cafe_enabled' => $appAccess['resto_cafe'] ?? false,
+                        'app_access' => $appAccess,
+                        'app_plans' => $appPlans,
                     ];
                 }
             }
@@ -745,10 +806,19 @@ class AdminMobileApiController extends Controller
             $posError = $e->getMessage();
         }
 
+        $apps = collect(CentralSsoController::appRegistry())->map(fn ($m) => [
+            'key' => (string) $m['key'],
+            'name' => (string) $m['name'],
+            'subtitle' => (string) ($m['subtitle'] ?? ''),
+            'accent' => (string) ($m['accent'] ?? '#1D4ED8'),
+        ])->values()->all();
+
         return response()->json([
             'success' => true,
             'pos_connected' => $posConnected,
             'pos_error' => $posError,
+            'apps' => $apps,
+            'plan_presets' => ['Trial', 'Starter', 'Pro', 'Enterprise'],
             'stores' => $stores,
         ]);
     }
@@ -766,11 +836,16 @@ class AdminMobileApiController extends Controller
         $data = $request->validate([
             'app_key' => ['required', 'string', 'in:' . implode(',', array_keys($registry))],
             'is_enabled' => ['required', 'boolean'],
+            'plan_name' => ['nullable', 'string', 'max:60'],
             'restriction_reason' => ['nullable', 'string', 'max:255'],
+            'extend_days' => ['nullable', 'integer', 'min:1', 'max:3650'],
+            'clear_expiry' => ['nullable', 'boolean'],
         ]);
 
         $appKey = $data['app_key'];
         $enabled = (bool) $data['is_enabled'];
+        $extendDays = isset($data['extend_days']) ? (int) $data['extend_days'] : null;
+        $clearExpiry = !empty($data['clear_expiry']);
         $posDb = DB::connection('pos_subsystem');
 
         $exists = $posDb->table('anmari_sso_app_access')
@@ -778,11 +853,30 @@ class AdminMobileApiController extends Controller
             ->where('app_key', $appKey)
             ->first();
 
+        $nextExpiry = $exists?->expires_at;
+        if ($clearExpiry) {
+            $nextExpiry = null;
+        } elseif ($extendDays) {
+            $baseDate = ($exists?->expires_at && \Carbon\Carbon::parse($exists->expires_at)->isFuture())
+                ? \Carbon\Carbon::parse($exists->expires_at)
+                : now();
+            $nextExpiry = $baseDate->addDays($extendDays);
+        }
+
+        $hasPlanCol = Schema::connection('pos_subsystem')->hasColumn('anmari_sso_app_access', 'plan_name');
+        $nextPlan = array_key_exists('plan_name', $data) && $data['plan_name'] !== null
+            ? trim((string) $data['plan_name'])
+            : ($exists?->plan_name ?? ($enabled ? 'Pro' : null));
+
         $payload = [
             'is_enabled' => $enabled ? 1 : 0,
             'restriction_reason' => $enabled ? null : ($data['restriction_reason'] ?? null),
+            'expires_at' => $nextExpiry,
             'updated_at' => now(),
         ];
+        if ($hasPlanCol) {
+            $payload['plan_name'] = $nextPlan;
+        }
 
         if ($exists) {
             $posDb->table('anmari_sso_app_access')->where('id', $exists->id)->update($payload);
@@ -802,12 +896,22 @@ class AdminMobileApiController extends Controller
             );
         }
 
+        $expCarbon = $nextExpiry ? \Carbon\Carbon::parse($nextExpiry) : null;
+        $daysLeft = $expCarbon ? max(0, (int) now()->startOfDay()->diffInDays($expCarbon->copy()->startOfDay(), false)) : null;
+
         return response()->json([
             'success' => true,
             'tenant_id' => $tenantId,
             'app_key' => $appKey,
             'is_enabled' => $enabled,
-            'message' => $registry[$appKey]['name'] . ' ' . ($enabled ? 'enabled' : 'disabled') . " for Store #{$tenantId}.",
+            'plan_name' => $nextPlan ?: ($enabled ? 'Pro' : 'Not Availed'),
+            'expires_at' => $expCarbon?->toDateString(),
+            'days_left' => $daysLeft,
+            'message' => $extendDays
+                ? ($registry[$appKey]['name'] . " extended +{$extendDays} days.")
+                : (array_key_exists('plan_name', $data) && $data['plan_name']
+                    ? ($registry[$appKey]['name'] . " plan set to {$nextPlan}.")
+                    : ($registry[$appKey]['name'] . ' ' . ($enabled ? 'enabled' : 'disabled') . " for Store #{$tenantId}.")),
         ]);
     }
 }
