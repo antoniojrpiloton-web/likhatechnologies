@@ -17,4 +17,10 @@ Route::prefix('v1')->group(function () {
     Route::post('/telemetry/incident', [TelemetryController::class, 'reportIncident']);
     Route::post('/telemetry/error', [TelemetryController::class, 'reportError']);
     Route::post('/telemetry/backup', [TelemetryController::class, 'reportBackup']);
+
+    // =========================================================================
+    // SUB-SYSTEM: ANMARI CENTRAL SSO HUB (/api/v1/sso)
+    // Folder: routes/api/sso.php | Controller: Api/SSO/CentralSsoController
+    // =========================================================================
+    require __DIR__ . '/api/sso.php';
 });

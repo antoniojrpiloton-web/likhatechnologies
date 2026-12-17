@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Command Center — AnMari Technologies Monitoring')</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/likha-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/likha-logo.png') . '?v=anmari2' }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
         <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:w-64 shrink-0 border-r border-slate-200/80 bg-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen overflow-y-auto shadow-2xl lg:shadow-none">
             <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200/80 shrink-0">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                    <img src="{{ asset('images/likha-logo.png') }}" alt="AnMari Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
+                    <img src="{{ asset('images/likha-logo.png') . '?v=anmari2' }}" alt="AnMari Technologies" class="h-8 w-8 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
                     <div class="min-w-0">
                         <div class="font-display text-sm font-bold text-slate-900 leading-tight truncate">AnMari Hub</div>
                         <div class="text-[11px] font-medium text-slate-500 truncate">Overall Monitoring</div>
@@ -80,6 +80,11 @@
                    class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.releases.*') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}">
                     <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span>Releases (.exe / .apk)</span>
+                </a>
+                <a href="{{ route('admin.sso.index') }}"
+                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.sso.*') ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}">
+                    <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    <span>SSO &amp; App Access</span>
                 </a>
 
                 <div class="px-3 pt-4 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Operations</div>

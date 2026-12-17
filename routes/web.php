@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\IncidentController;
 use App\Http\Controllers\Admin\InfrastructureController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\ReleaseController;
+use App\Http\Controllers\Admin\SsoAccessController;
 use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicPortalController;
@@ -77,4 +78,12 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/inquiries', [InquiryController::class, 'index'])->name('inquiries.index');
     Route::patch('/inquiries/{inquiry}', [InquiryController::class, 'updateStatus'])->name('inquiries.update');
     Route::delete('/inquiries/{inquiry}', [InquiryController::class, 'destroy'])->name('inquiries.destroy');
+
+    // Central AnMari SSO & App Access Control (AnMari POS & AnMari Resto)
+    Route::get('/sso', [SsoAccessController::class, 'index'])->name('sso.index');
+    Route::post('/sso/stores/{tenantId}/toggle-app', [SsoAccessController::class, 'toggleStoreApp'])->name('sso.stores.toggle-app');
+    Route::post('/sso/identities', [SsoAccessController::class, 'storeIdentity'])->name('sso.identities.store');
+    Route::post('/sso/identities/{identity}/toggle-app', [SsoAccessController::class, 'toggleIdentityApp'])->name('sso.identities.toggle-app');
+    Route::post('/sso/identities/{identity}/toggle-status', [SsoAccessController::class, 'toggleIdentityStatus'])->name('sso.identities.toggle-status');
+    Route::delete('/sso/identities/{identity}', [SsoAccessController::class, 'destroyIdentity'])->name('sso.identities.destroy');
 });

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'AnMari Technologies — Enterprise Software, Cloud SaaS & Mobile Solutions')</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/likha-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/likha-logo.png') . '?v=anmari2' }}">
     <meta name="description" content="AnMari Technologies builds reliable cloud SaaS platforms, Windows desktop software (.exe), and offline-first Android mobile apps (.apk) for Philippine businesses and institutions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-w-0">
-                <img src="{{ asset('images/likha-logo.png') }}" alt="AnMari Technologies" class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
+                <img src="{{ asset('images/likha-logo.png') . '?v=anmari2' }}" alt="AnMari Technologies" class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200/80 bg-white p-0.5 object-contain shadow-2xs shrink-0">
                 <div class="min-w-0">
                     <div class="font-display text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition truncate">AnMari Technologies</div>
                     <div class="text-[10.5px] sm:text-[11px] font-medium text-slate-500 truncate">Software &amp; Cloud Systems</div>
@@ -131,7 +131,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 sm:pb-10 border-b border-slate-100">
                 <div class="sm:col-span-2 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <img src="{{ asset('images/likha-logo.png') }}" alt="AnMari Technologies" class="h-9 w-9 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain">
+                        <img src="{{ asset('images/likha-logo.png') . '?v=anmari2' }}" alt="AnMari Technologies" class="h-9 w-9 rounded-lg border border-slate-200/80 bg-white p-0.5 object-contain">
                         <div class="min-w-0">
                             <div class="font-display text-base font-extrabold text-slate-900 leading-tight">AnMari Technologies</div>
                             <div class="text-[11px] font-medium text-slate-500">Software &amp; Cloud Systems</div>
