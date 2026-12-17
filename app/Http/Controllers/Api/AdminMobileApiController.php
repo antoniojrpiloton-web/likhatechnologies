@@ -128,20 +128,33 @@ class AdminMobileApiController extends Controller
             }
 
             $posUser = $posDb->table('users')->where('id', (int) $userId)->first();
-            if (!$posUser || ($posUser->tenant_id !== null && (int) $posUser->tenant_id !== 0)) {
-                return response()->json(['success' => false, 'message' => 'Super Admin access required.'], 403);
+            if (!$posUser) {
+                return response()->json(['success' => false, 'message' => 'User not found.'], 404);
+            }
+
+            $hasSaRole = false;
+            if (Schema::connection('pos_subsystem')->hasTable('model_has_roles') && Schema::connection('pos_subsystem')->hasTable('roles')) {
+                $hasSaRole = $posDb->table('model_has_roles')
+                    ->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
+                    ->where('model_has_roles.model_id', (int) $userId)
+                    ->whereIn(DB::raw('LOWER(roles.name)'), ['sa', 'super_admin', 'superadmin', 'super admin'])
+                    ->exists();
             }
 
             $email = strtolower(trim((string) $posUser->email));
             $hubAdmin = User::whereRaw('LOWER(email) = ?', [$email])->first();
+            $allowed = array_filter(array_map(
+                fn ($e) => strtolower(trim($e)),
+                explode(',', (string) env('GOOGLE_ALLOWED_EMAILS', ''))
+            ));
+            $isAllowedEmail = in_array($email, $allowed, true);
+            $isTenantlessSa = ($posUser->tenant_id === null || (int) $posUser->tenant_id === 0);
+
+            if (!$hasSaRole && !$isTenantlessSa && !$hubAdmin && !$isAllowedEmail) {
+                return response()->json(['success' => false, 'message' => 'Super Admin access required.'], 403);
+            }
+
             if (!$hubAdmin) {
-                $allowed = array_filter(array_map(
-                    fn ($e) => strtolower(trim($e)),
-                    explode(',', (string) env('GOOGLE_ALLOWED_EMAILS', ''))
-                ));
-                if (!in_array($email, $allowed, true)) {
-                    return response()->json(['success' => false, 'message' => 'Not an authorized Hub Super Admin.'], 403);
-                }
                 $hubAdmin = User::create([
                     'name' => (string) ($posUser->name ?? 'Super Admin'),
                     'email' => $email,
