@@ -740,7 +740,7 @@ class AdminMobileApiController extends Controller
 
                 $rows = $query->limit(120)->get();
                 $subMap = Schema::connection('pos_subsystem')->hasTable('pos_subscriptions')
-                    ? $posDb->table('pos_subscriptions')->pluck('name', 'id')
+                    ? $posDb->table('pos_subscriptions')->get()->keyBy('id')
                     : collect();
                 $ruleMap = Schema::connection('pos_subsystem')->hasTable('anmari_sso_app_access') && $rows->isNotEmpty()
                     ? $posDb->table('anmari_sso_app_access')
@@ -755,7 +755,8 @@ class AdminMobileApiController extends Controller
                     $rMap = $ruleMap->get($st->id, collect());
                     $appAccess = [];
                     $appPlans = [];
-                    $posSubName = !empty($st->subscription_id) ? ($subMap->get($st->subscription_id) ?: 'Standard') : 'Standard';
+                    $posSubObj = !empty($st->subscription_id) ? $subMap->get($st->subscription_id) : null;
+                    $posSubName = $posSubObj?->name ?: 'Standard';
                     foreach ($registry as $appKey => $meta) {
                         $rule = $rMap->get($appKey);
                         $defaultEnabled = $appKey === 'retail_pos';
@@ -777,11 +778,22 @@ class AdminMobileApiController extends Controller
                             ? 'disabled'
                             : ($isExpired ? 'expired' : ($daysLeft !== null && $daysLeft <= 7 ? 'expiring_soon' : 'active'));
 
+                        $tierLower = strtolower($planName);
+                        $isTrial = str_contains($tierLower, 'trial') || str_contains($tierLower, 'free');
+                        $isStarter = str_contains($tierLower, 'starter') || str_contains($tierLower, 'basic');
+                        $isEnterprise = str_contains($tierLower, 'enterprise');
+                        $price = ($appKey === 'retail_pos' && $posSubObj)
+                            ? (float) ($posSubObj->price ?? 0)
+                            : ($isTrial ? 0 : ($isStarter ? 499 : ($isEnterprise ? 1999 : 999)));
+
                         $appAccess[$appKey] = $enabled;
                         $appPlans[$appKey] = [
                             'is_enabled' => $enabled,
                             'plan_name' => $planName,
+                            'price' => $price,
+                            'billing_cycle' => ($appKey === 'retail_pos' && $posSubObj?->billing_cycle) ? (string) $posSubObj->billing_cycle : ($isTrial ? 'trial' : 'monthly'),
                             'expires_at' => $exp,
+                            'next_billing_date' => $expCarbon?->format('M d, Y'),
                             'days_left' => $daysLeft,
                             'status' => $appStatus,
                             'restriction_reason' => $rule?->restriction_reason ?? null,
