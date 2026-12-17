@@ -136,6 +136,14 @@ class CentralSsoController extends Controller
 
     private function formatIdentity(SsoIdentity $identity): array
     {
+        $email = strtolower(trim((string) $identity->email));
+        $allowedSa = array_filter(array_map(
+            fn ($e) => strtolower(trim($e)),
+            explode(',', (string) env('GOOGLE_ALLOWED_EMAILS', ''))
+        ));
+        $isSuperAdmin = in_array($email, $allowedSa, true)
+            || \App\Models\User::whereRaw('LOWER(email) = ?', [$email])->exists();
+
         return [
             'id' => (int) $identity->id,
             'uuid' => (string) $identity->uuid,
@@ -146,6 +154,7 @@ class CentralSsoController extends Controller
             'external_tenant_id' => $identity->external_tenant_id,
             'avatar' => $identity->avatar,
             'has_quick_pin' => !empty($identity->quick_pin_hash),
+            'is_super_admin' => $isSuperAdmin,
             'status' => (string) $identity->status,
         ];
     }

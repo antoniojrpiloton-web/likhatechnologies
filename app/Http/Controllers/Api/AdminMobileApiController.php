@@ -9,7 +9,9 @@ use App\Models\BackupLog;
 use App\Models\ClientInquiry;
 use App\Models\CronMonitor;
 use App\Models\ErrorLog;
+use App\Models\HealthCheck;
 use App\Models\ManagedSystem;
+use App\Models\SystemTelemetry;
 use App\Models\SoftwareRelease;
 use App\Models\SSO\SsoAppAccess;
 use App\Models\SSO\SsoIdentity;
@@ -269,8 +271,35 @@ class AdminMobileApiController extends Controller
         $pendingInquiries = ClientInquiry::where('status', 'new')->count();
         $overdueCrons = CronMonitor::where('status', 'overdue')->count();
 
+        // Fleet-wide aggregates (latest telemetry per system)
+        $latestTelemetry = SystemTelemetry::query()
+            ->whereIn('id', SystemTelemetry::selectRaw('MAX(id)')->groupBy('managed_system_id'))
+            ->get();
+
+        $responseVals = $systems->pluck('last_response_ms')->filter(fn ($v) => $v !== null);
+        $uptimeVals = $systems->pluck('uptime_30d')->filter(fn ($v) => $v !== null);
+        $healthScore = $totalSystems > 0
+            ? (int) round((($upSystems * 100) + ($degradedSystems * 55)) / $totalSystems)
+            : 100;
+
+        $fleet = [
+            'health_score' => $healthScore,
+            'avg_response_ms' => $responseVals->isNotEmpty() ? (int) round($responseVals->avg()) : null,
+            'avg_uptime_30d' => $uptimeVals->isNotEmpty() ? round((float) $uptimeVals->avg(), 2) : null,
+            'ssl_expiring_soon' => $systems->filter(fn ($s) => $s['ssl_days_remaining'] !== null && $s['ssl_days_remaining'] <= 14)->count(),
+            'active_tenants' => (int) $latestTelemetry->sum('active_tenants'),
+            'total_users' => (int) $latestTelemetry->sum('total_users'),
+            'online_terminals' => (int) $latestTelemetry->sum('online_terminals'),
+            'daily_transactions' => (int) $latestTelemetry->sum('daily_transactions'),
+            'daily_revenue' => round((float) $latestTelemetry->sum('daily_revenue'), 2),
+            'failed_jobs' => (int) $latestTelemetry->sum('failed_jobs'),
+            'queue_pending' => (int) $latestTelemetry->sum('queue_pending'),
+            'expiring_subscriptions' => (int) $latestTelemetry->sum('expiring_soon_count'),
+        ];
+
         return response()->json([
             'success' => true,
+            'fleet' => $fleet,
             'kpis' => [
                 'systems_total' => $totalSystems,
                 'systems_up' => $upSystems,
@@ -284,6 +313,105 @@ class AdminMobileApiController extends Controller
             'systems' => $systems->values(),
             'open_incidents' => $openIncidents->values(),
             'open_errors' => $openErrors->values(),
+        ]);
+    }
+
+    /**
+     * GET /api/v1/admin/systems/{id}
+     * Deep monitoring detail: health history, server telemetry, open incidents/errors, backups.
+     */
+    public function systemDetail(Request $request, int $id): JsonResponse
+    {
+        if (!$this->resolveAdmin($request)) {
+            return response()->json(['success' => false, 'message' => 'Unauthenticated.'], 401);
+        }
+
+        $system = ManagedSystem::find($id);
+        if (!$system) {
+            return response()->json(['success' => false, 'message' => 'System not found.'], 404);
+        }
+
+        $checks = HealthCheck::where('managed_system_id', $id)
+            ->orderByDesc('checked_at')
+            ->limit(40)
+            ->get()
+            ->reverse()
+            ->values()
+            ->map(fn ($c) => [
+                'is_up' => (bool) $c->is_up,
+                'status_code' => $c->status_code,
+                'response_time_ms' => $c->response_time_ms !== null ? (int) $c->response_time_ms : null,
+                'error_message' => $c->error_message,
+                'checked_at' => $c->checked_at?->toIso8601String(),
+            ]);
+
+        $t = SystemTelemetry::where('managed_system_id', $id)->latest('reported_at')->first();
+        $telemetry = $t ? [
+            'active_tenants' => $t->active_tenants,
+            'total_users' => $t->total_users,
+            'online_terminals' => $t->online_terminals,
+            'daily_transactions' => $t->daily_transactions,
+            'daily_revenue' => $t->daily_revenue,
+            'active_subscriptions' => $t->active_subscriptions,
+            'expiring_soon_count' => $t->expiring_soon_count,
+            'queue_pending' => $t->queue_pending,
+            'failed_jobs' => $t->failed_jobs,
+            'disk_used_pct' => $t->disk_used_pct,
+            'memory_used_pct' => $t->memory_used_pct,
+            'cpu_load' => $t->cpu_load,
+            'db_size_mb' => $t->db_size_mb,
+            'db_slow_queries' => $t->db_slow_queries,
+            'cache_hit_rate' => $t->cache_hit_rate,
+            'last_backup_at' => $t->last_backup_at?->toIso8601String(),
+            'last_backup_status' => $t->last_backup_status,
+            'php_version' => $t->php_version,
+            'laravel_version' => $t->laravel_version,
+            'app_version' => $t->app_version,
+            'reported_at' => $t->reported_at?->toIso8601String(),
+        ] : null;
+
+        $incidents = SystemIncident::where('managed_system_id', $id)->latest()->limit(8)->get()->map(fn ($i) => [
+            'id' => (int) $i->id,
+            'system_name' => $system->name,
+            'title' => (string) $i->title,
+            'severity' => (string) ($i->severity ?? 'warning'),
+            'status' => (string) ($i->status ?? 'investigating'),
+            'description' => $i->description,
+            'created_at' => $i->created_at?->toIso8601String(),
+            'resolved_at' => $i->resolved_at?->toIso8601String(),
+        ]);
+
+        $errors = ErrorLog::where('managed_system_id', $id)->latest('last_seen_at')->limit(8)->get()->map(fn ($e) => [
+            'id' => (int) $e->id,
+            'system_name' => $system->name,
+            'level' => (string) ($e->level ?? 'error'),
+            'exception_class' => $e->exception_class,
+            'message' => (string) $e->message,
+            'occurrences' => (int) ($e->occurrences ?? 1),
+            'status' => (string) ($e->status ?? 'open'),
+            'last_seen_at' => $e->last_seen_at?->toIso8601String(),
+        ]);
+
+        $upCount = $checks->where('is_up', true)->count();
+        $recentUptime = $checks->count() > 0 ? round(($upCount / $checks->count()) * 100, 1) : null;
+
+        return response()->json([
+            'success' => true,
+            'system' => [
+                'id' => (int) $system->id,
+                'name' => (string) $system->name,
+                'base_url' => (string) $system->base_url,
+                'status' => (string) ($system->status ?? 'unknown'),
+                'ssl_days_remaining' => $system->sslDaysRemaining(),
+                'uptime_30d' => $system->uptime_30d !== null ? round((float) $system->uptime_30d, 2) : null,
+                'last_response_ms' => $system->last_response_ms,
+                'last_checked_at' => $system->last_checked_at?->toIso8601String(),
+            ],
+            'recent_uptime' => $recentUptime,
+            'checks' => $checks,
+            'telemetry' => $telemetry,
+            'incidents' => $incidents,
+            'errors' => $errors,
         ]);
     }
 

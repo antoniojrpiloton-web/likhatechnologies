@@ -28,6 +28,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/me', [AdminMobileApiController::class, 'me']);
         Route::get('/overview', [AdminMobileApiController::class, 'overview']);
         Route::post('/systems/check-all', [AdminMobileApiController::class, 'checkAllSystems']);
+        Route::get('/systems/{id}', [AdminMobileApiController::class, 'systemDetail']);
         Route::post('/systems/{id}/check', [AdminMobileApiController::class, 'checkSystem']);
         Route::get('/incidents', [AdminMobileApiController::class, 'incidents']);
         Route::patch('/incidents/{id}', [AdminMobileApiController::class, 'updateIncident']);
